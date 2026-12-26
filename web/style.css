@@ -1,0 +1,88 @@
+@font-face { font-family: "Gochi Hand"; src: url("/gochi-hand.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #b3202c; color: #2a120a; font: 1rem/1.45 Georgia, "Times New Roman", serif; }
+h1, h2, h3, button, .motto, .stopped, .why, .answer { font-family: "Gochi Hand", "Comic Sans MS", cursive; font-weight: 400; }
+
+/* The knitting and the felt are drawn by knit.js, always behind the words. */
+#body-knit { position: fixed; top: 0; left: 0; z-index: -2; }
+#title-knit { position: absolute; top: 0; left: 0; z-index: -1; }
+[data-felt] { position: relative; isolation: isolate; }
+/* Plain colors first, so the page is readable even if the drawing never loads. */
+[data-felt^="c"] { background: #efe2c4; }
+[data-felt^="r"] { background: #b3202c; }
+[data-felt^="m"] { background: #d99a1c; }
+[data-felt^="p"] { background: #e58aa6; }
+[data-felt^="t"] { background: #2f9a94; }
+[data-felt^="b"] { background: #4b2e20; }
+[data-felt].sewn { background: none; }
+.felt { position: absolute; top: -10px; left: -10px; z-index: -1; max-width: none; pointer-events: none; }
+
+.band { display: block; }
+#band-bottom { margin-bottom: 34px; }
+
+header { position: relative; background: #2f5a35; isolation: isolate; height: 224px; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* the knitted letters show it */
+.llama { position: absolute; left: 26px; bottom: 6px; width: 142px; transform: rotate(-3deg); }
+.nose { animation: blink 1.6s steps(2) infinite; }
+@keyframes blink { 50% { fill: #ffb0a0; } }
+.motto { position: absolute; left: 196px; bottom: 42px; margin: 0; padding: 7px 18px; font-size: 1.35rem; line-height: 1.15; transform: rotate(-1.2deg); }
+
+button { border: 0; color: #2a120a; padding: 11px 18px; font-size: 1.35rem; line-height: 1.1; cursor: pointer; }
+button:active { transform: translateY(2px) rotate(-1deg); }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, ol:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 4px; }
+#morning { transform: rotate(-1.4deg); }
+#thanks { transform: rotate(1deg); }
+#reset { transform: rotate(-.6deg); }
+#verify { transform: rotate(1deg); }
+.detente { position: absolute; right: 34px; top: 46px; padding: 18px 28px; font-size: 2.3rem; color: #fff; transform: rotate(3deg); }
+.detente small { display: block; font-size: 1.1rem; }
+
+.stopped { margin: 26px auto 0; padding: 14px 20px; width: min(900px, calc(100% - 60px)); color: #fff; font-size: 1.7rem; text-align: center; transform: rotate(-.7deg); }
+.orders { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; width: min(1320px, calc(100% - 60px)); margin: 28px auto 0; padding: 18px 24px; }
+.orders p { margin: 0; flex: 1 1 260px; }
+
+main { display: grid; grid-template-columns: 1fr 1.45fr 1.15fr; gap: 44px; width: min(1320px, calc(100% - 60px)); margin: 38px auto 44px; align-items: start; }
+.patch { padding: 20px 22px; min-width: 0; }
+.patch:nth-child(1) { transform: rotate(-.9deg); }
+.patch:nth-child(3) { transform: rotate(.7deg); margin-top: 14px; }
+h2 { margin: 0 0 6px; font-size: 1.9rem; line-height: 1.1; color: #2a120a; }
+#cards + h2 { margin-top: 26px; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+li { overflow-wrap: anywhere; }
+#inbox li, #made li { padding: 9px 0; border-bottom: 1px solid #b99f74; font-size: .92rem; }
+#inbox li:last-child, #made li:last-child { border: 0; }
+#inbox strong { display: block; }
+#inbox .summary { display: block; margin-top: 4px; font-style: italic; color: #1d3b22; }
+
+.card { margin: 14px 4px 34px; padding: 18px 22px; font-size: 1.05rem; }
+.card.careful { color: #fff; }
+.card h3 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.08; }
+.card .why { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.1; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 8px 0 18px; }
+.card dt { font-weight: 700; }
+.card dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.card button { color: #2a120a; }
+.card .buttons { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+.card input { width: 9ch; font: 700 1.3rem "Courier New", monospace; padding: 8px; background: #fff; color: #2a120a; border: 2px solid #33190f; }
+.envelope { margin: 0 0 20px; font-size: 1.15rem; }
+.answer { margin: 16px 0 0; font-size: 1.45rem; line-height: 1.1; }
+
+#log { max-height: 560px; overflow-y: auto; margin-top: 16px; font: .82rem/1.4 "Courier New", monospace; }
+#log li { padding: 5px 6px; border-bottom: 1px solid #b99f74; }
+#log .refused, #log .stopped-entry, #log .detente-entry { background: #a01c28; color: #fff; }
+#log .approved { background: #bcd3a2; }
+footer { width: min(900px, calc(100% - 60px)); margin: 0 auto 40px; padding: 14px 20px; text-align: center; }
+
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; }
+  .wide { order: -1; }
+}
+@media (max-width: 759px) {
+  header { height: 372px; }
+  .llama { width: 104px; left: 10px; bottom: 26px; }
+  .motto { left: 124px; right: 20px; bottom: 122px; font-size: 1.15rem; }
+  .detente { left: 128px; right: 24px; top: auto; bottom: 34px; padding: 11px; font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nose { animation: none; } }

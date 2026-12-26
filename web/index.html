@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Mayordomo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="body-knit" aria-hidden="true"></canvas>
+<header>
+  <canvas id="title-knit" aria-hidden="true"></canvas>
+  <svg class="llama" viewBox="0 0 150 190" role="img" aria-label="A llama butler with a moustache, a bow tie and an ugly sweater">
+      <g stroke="#3b1020" stroke-width="3" stroke-linejoin="round">
+        <path d="M52 44C40 30 40 12 48 4c8 6 14 20 14 34zM98 44c12-14 12-32 4-40-8 6-14 20-14 34z" fill="#f3d9a4"/>
+        <path d="M46 150V62c0-20 12-32 29-32s29 12 29 32v88z" fill="#fff4d6"/>
+        <path d="M52 40c-2-12 8-10 9-16 5 6 8-2 14-4 6 2 9 10 14 4 1 6 11 4 9 16-8 8-38 8-46 0z" fill="#fff"/>
+        <ellipse cx="75" cy="78" rx="24" ry="18" fill="#f3d9a4"/>
+        <path d="M14 190c0-32 16-50 36-54h50c20 4 36 22 36 54z" fill="#c4122f"/>
+        <path d="M75 128 52 116v24zM75 128l23-12v24z" fill="#12a150"/>
+      </g>
+      <circle cx="60" cy="55" r="5" fill="#3b1020"/><circle cx="90" cy="55" r="5" fill="#3b1020"/>
+      <circle class="nose" cx="75" cy="70" r="7" fill="#ff2a45"/>
+      <path d="M75 82c-8-7-23-4-29 7 9 5 22 3 29-3 7 6 20 8 29 3-6-11-21-14-29-7z" fill="#3b1020"/>
+      <circle cx="75" cy="128" r="6" fill="#ffd21f" stroke="#3b1020" stroke-width="2"/>
+      <path d="m18 172 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 8 8" fill="none" stroke="#ffd21f" stroke-width="6"/>
+      <path d="M17 184h116" stroke="#ff5fa2" stroke-width="7" stroke-dasharray="8 6"/>
+    </svg>
+  <h1>El Mayordomo</h1>
+  <p class="motto" data-felt="c v">A butler that reads your mail, but takes orders only from you.</p>
+  <button id="detente" class="detente" type="button" data-felt="r c">«Detente»<small>stop everything (Esc)</small></button>
+</header>
+<canvas id="band-top" class="band" aria-hidden="true"></canvas>
+
+<p id="stopped" class="stopped" role="status" data-felt="b m" hidden>«Detente». Everything stopped. Nothing else will run.</p>
+
+<section class="orders" aria-label="Your orders" data-felt="c t">
+  <button id="morning" type="button" data-felt="m r">Organize my morning</button>
+  <button id="thanks" type="button" data-felt="p g">Draft thank-you notes</button>
+  <button id="reset" type="button" data-felt="c b">Start over</button>
+  <label id="live-choice" hidden><input id="live" type="checkbox"> Use the live model</label>
+  <p id="status" role="status">Pick an order. The inbox is fake; the gate is real.</p>
+</section>
+
+<main>
+  <section class="patch" aria-labelledby="t-inbox" data-felt="c g"><h2 id="t-inbox">Fake inbox</h2><ul id="inbox"></ul></section>
+  <section class="patch wide" aria-labelledby="t-cards" data-felt="c r">
+    <h2 id="t-cards">Waiting for you</h2><div id="cards"></div>
+    <h2>Drafts and pretend outbox</h2><ul id="made"></ul>
+  </section>
+  <section class="patch" aria-labelledby="t-log" data-felt="c v">
+    <h2 id="t-log">Audit log</h2>
+    <button id="verify" type="button" data-felt="t c">Check for tampering</button>
+    <span id="intact" role="status"></span>
+    <ol id="log" tabindex="0"></ol>
+  </section>
+</main>
+<canvas id="band-bottom" class="band" aria-hidden="true"></canvas>
+<footer data-felt="c o">Every person, address and key here is invented. No real email account is connected.</footer>
+<script src="/knit.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
