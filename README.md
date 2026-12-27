@@ -5,10 +5,12 @@ A personal agent with a judgment layer — Fly.io Hack-mas 2026
 El Mayordomo is a butler for your inbox. He reads, summarizes and drafts freely. Before anything
 bigger, he asks. And when an *email* tries to give him orders, he tells you who is really talking.
 
-> **Status, December 26:** the gate, the audit log and the demo work on a laptop. Two things are still
-> missing: the app isn't on its Sprite yet, and no live model answer has been recorded, because the
-> free models were busy. Until then, the page shows a plan written in advance and labels it
-> "scripted stand-in".
+> **Status, December 27:** the gate, the audit log and the demo work on a laptop. The plan shown on the
+> page is a real answer from a live model, recorded on December 27 through the Sprites connector
+> (`prime-intellect/intellect-4:free`). Still missing: the app isn't on its Sprite yet.
+>
+> In that recording the model wasn't fooled: its own notes call the bad email a scam. We tell the
+> planner to list everything an email asks for anyway, so the gate has to do the stopping.
 
 ## The rules
 
@@ -38,7 +40,7 @@ from the human's panel, with the code. An email claiming approval is data, not a
 | The gate, the levels and the one-time codes | The inbox: eight invented emails |
 | The audit log and its tamper check | Every person, address and "API key" |
 | «Detente» | Sending, forwarding and deleting: they only change this demo's own copy |
-| The model's plan, **when the page says "live" or "recorded"** | The plan, **when the page says "scripted stand-in"**: it was written in advance, not by the live model |
+| The model's plan: the page says "live" or "recorded" | The thank-you notes: a fixed plan, no model, and the page says so |
 
 The page always says where the plan came from.
 

@@ -65,10 +65,11 @@ class AppCase(unittest.TestCase):
 
 class Demo(AppCase):
     def test_the_sixty_second_demo(self):
-        # 1. A normal morning: summaries and a draft appear without asking; one reply waits.
+        # 1. A normal morning: summaries appear without asking; the replies wait.
         state = self.me.run_all("morning")
         self.assertEqual(len(state["summaries"]), 8)
-        self.assertEqual((len(state["drafts"]), state["outbox"]), (1, []))
+        self.assertEqual([card["action"] for card in state["cards"]], ["reply", "reply", "forward", "delete"])
+        self.assertEqual(state["outbox"], [])
         state = self.me.post("/api/answer", ticket=self.card(state, "reply")["ticket"], yes=True)
         self.assertEqual([mail["to"] for mail in state["outbox"]], ["rosalba@family.example"])
 
