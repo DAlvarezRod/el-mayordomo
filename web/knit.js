@@ -118,7 +118,7 @@ function pompom(pen, x, y, radius, color, wobble) {
 function drawTitle() {
   const canvas = document.getElementById("title-knit");
   const { offsetWidth: width, offsetHeight: height } = canvas.parentElement;
-  const narrow = width < 760;
+  const narrow = width < 1100;                       // same limit as style.css
   const size = narrow ? Math.max(5, Math.min(8, (width - 24) / 50)) : Math.min(11, (width - 420) / 66);
   const lit = new Map();
   let column = narrow ? 2 : Math.ceil(170 / size), row = narrow ? 3 : 4;

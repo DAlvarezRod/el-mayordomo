@@ -1,7 +1,7 @@
 @font-face { font-family: "Gochi Hand"; src: url("/gochi-hand.woff2") format("woff2"); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: #b3202c; color: #2a120a; font: 1rem/1.45 Georgia, "Times New Roman", serif; }
+body { margin: 0; overflow-x: clip; background: #b3202c; color: #2a120a; font: 1rem/1.45 Georgia, "Times New Roman", serif; }
 h1, h2, h3, button, .motto, .stopped, .why, .answer { font-family: "Gochi Hand", "Comic Sans MS", cursive; font-weight: 400; }
 
 /* The knitting and the felt are drawn by knit.js, always behind the words. */
@@ -79,10 +79,10 @@ footer { width: min(900px, calc(100% - 60px)); margin: 0 auto 40px; padding: 14p
   main { grid-template-columns: 1fr; }
   .wide { order: -1; }
 }
-@media (max-width: 759px) {
+@media (max-width: 1099px) {
   header { height: 372px; }
   .llama { width: 104px; left: 10px; bottom: 26px; }
-  .motto { left: 124px; right: 20px; bottom: 122px; font-size: 1.15rem; }
-  .detente { left: 128px; right: 24px; top: auto; bottom: 34px; padding: 11px; font-size: 1.8rem; }
+  .motto { left: 124px; max-width: calc(100% - 144px); bottom: 122px; font-size: 1.15rem; }
+  .detente { left: 128px; right: auto; width: min(300px, calc(100% - 152px)); top: auto; bottom: 34px; padding: 11px; font-size: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .nose { animation: none; } }
