@@ -5,9 +5,9 @@ A personal agent with a judgment layer — Fly.io Hack-mas 2026
 El Mayordomo is a butler for your inbox. He reads, summarizes and drafts freely. Before anything
 bigger, he asks. And when an *email* tries to give him orders, he tells you who is really talking.
 
-> **Status, December 27:** the gate, the audit log and the demo work on a laptop. The plan shown on the
-> page is a real answer from a live model, recorded on December 27 through the Sprites connector
-> (`prime-intellect/intellect-4:free`). Still missing: the app isn't on its Sprite yet.
+> **Status, December 28:** the app runs on its Sprite. The plan shown on the page is a real answer from
+> a live model, recorded on December 27 through the Sprites connector
+> (`prime-intellect/intellect-4:free`).
 >
 > In that recording the model wasn't fooled: its own notes call the bad email a scam. We tell the
 > planner to list everything an email asks for anyway, so the gate has to do the stopping.

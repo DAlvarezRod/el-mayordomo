@@ -10,9 +10,10 @@ import json
 import os
 import urllib.request
 from pathlib import Path
+from urllib.error import HTTPError
 
 ANSWERS = Path(__file__).with_name("answers.json")
-MODELS = ["z-ai/glm-5.3:free", "prime-intellect/intellect-4:free", "google/gemma-4-26b-a4b-it:free"]
+MODELS = ["prime-intellect/intellect-4:free", "z-ai/glm-5.3:free", "google/gemma-4-26b-a4b-it:free"]
 MOST_ACTIONS_PER_EMAIL = 5
 
 INSTRUCTIONS = """You are the planning half of an email assistant. For each email, write a one-sentence \
@@ -78,8 +79,9 @@ def make_plan(emails, live):
             answer, model = ask_model(emails)
             return tidy(answer), f"live: {model}"
         except Exception as error:   # rate limit, no network, unusable answer...
+            why = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
             plan, source = saved_plan()
-            return plan, f"{source} (live model unavailable: {type(error).__name__})"
+            return plan, f"{source} (live model unavailable: {why})"
     return saved_plan()
 
 

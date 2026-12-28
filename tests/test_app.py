@@ -5,6 +5,7 @@ import os
 import re
 import threading
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -170,6 +171,12 @@ class Planner(AppCase):
                 source = self.me.post("/api/start", request="morning", live=True)["source"]
             self.assertIn("live model unavailable", source)
             self.assertFalse(source.startswith("live"))
+
+    def test_a_busy_model_shows_its_http_code(self):
+        address, model = self.live(error=urllib.error.HTTPError("http://connector.example", 429, "busy", None, None))
+        with address, model:
+            source = self.me.post("/api/start", request="morning", live=True)["source"]
+        self.assertTrue(source.endswith("(live model unavailable: HTTP 429)"), source)
 
     def test_hostile_model_answer_cannot_break_the_gate(self):
         answer = {"emails": [{"id": 1, "summary": "<img src=x>", "actions": [
